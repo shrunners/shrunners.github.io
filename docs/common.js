@@ -151,12 +151,33 @@ const SH = (() => {
   }
 
   const LOGO = "https://dgalywyr863hv.cloudfront.net/pictures/clubs/1890271/42501795/1/large.jpg";
-  function topbar() {
+  // Ícones (traço simples, estilo SF Symbols)
+  const ICON = {
+    "index.html": '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+    "ranking.html": '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/>',
+    "atleta.html": '<path d="M3 17l5-6 4 4 8-9M14 6h6v6"/>',
+    "semanas.html": '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
+    "registros.html": '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+  };
+  const svg = (h) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[h]}</svg>`;
+  const TABS = [["index.html", "Início"], ["ranking.html", "Ranking"], ["atleta.html", "Atleta"], ["semanas.html", "Km por semana", "Semanas"], ["registros.html", "Registros"]];
+
+  function topbar(active) {
     if (document.querySelector(".topbar")) return;
-    const bar = document.createElement("div");
+    const bar = document.createElement("header");
     bar.className = "topbar";
-    bar.innerHTML = `<div class="topbar-in"><a href="index.html" data-keep><img src="${LOGO}" alt="Logo SH Runners"><span>AD Santa Helena - SH Runners</span></a></div>`;
+    bar.innerHTML = `<div class="topbar-in">
+      <a class="brand" href="index.html" data-keep><img src="${LOGO}" alt="Logo SH Runners"><span><b>SH Runners</b><small>AD Santa Helena</small></span></a>
+      <nav class="topnav">${TABS.map(([h, t]) => `<a href="${h}" data-keep ${h === active ? 'aria-current="page"' : ""}>${t}</a>`).join("")}</nav>
+      ${workerOk() ? `<a class="join${active === "conectar.html" ? " on" : ""}" href="conectar.html">Participar</a>` : ""}
+    </div>`;
     document.body.insertBefore(bar, document.body.firstChild);
+    const tab = document.createElement("nav");
+    tab.className = "tabbar";
+    tab.setAttribute("aria-label", "Seções");
+    tab.innerHTML = TABS.map(([h, t, short]) => `<a href="${h}" data-keep ${h === active ? 'aria-current="page"' : ""}>${svg(h)}<span>${short || t}</span></a>`).join("");
+    document.body.appendChild(tab);
+    document.body.classList.add("has-tabbar");
   }
   function credit() {
     const f = document.querySelector("footer");
@@ -177,15 +198,12 @@ const SH = (() => {
   }
 
   function nav(active) {
-    topbar();
+    topbar(active);
     hero();
     credit();
-    const links = [["index.html", "Início"], ["ranking.html", "Ranking"], ["atleta.html", "Atleta"], ["semanas.html", "Km por semana"], ["registros.html", "Registros"], ["conectar.html", "Participar"]];
-    // No modo de dados extraídos não existe login com Strava: some o "Participar"
-    const ls = workerOk() ? links : links.filter(([h]) => h !== "conectar.html");
     document.querySelectorAll('a[href="conectar.html"].btn').forEach((b) => { if (!workerOk()) b.hidden = true; });
-    document.getElementById("nav").innerHTML = ls.map(([h, t]) =>
-      `<a href="${h}" ${h !== "conectar.html" ? "data-keep" : ""} ${h === active ? 'aria-current="page"' : ""}>${t}</a>`).join("");
+    const n = document.getElementById("nav");
+    if (n) n.remove();
   }
 
   function status(d) {

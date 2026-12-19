@@ -6,11 +6,10 @@
 <title>SH Runners — AD Santa Helena</title>
 <meta name="description" content="Portal do SH Runners, o grupo de corrida da AD Santa Helena: km do clube, ranking da semana, recordes e a evolução de cada atleta.">
 <link rel="icon" href="https://dgalywyr863hv.cloudfront.net/pictures/clubs/1890271/42501795/1/large.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=14">
-<script src="config.js?v=14"></script>
-<script src="common.js?v=14"></script>
+
+<link rel="stylesheet" href="style.css?v=15">
+<script src="config.js?v=15"></script>
+<script src="common.js?v=15"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
   .home-hero{position:relative;overflow:hidden;border-radius:28px;background:#111;color:#fff;padding:56px 48px 48px;margin:4px 0 22px;isolation:isolate}
@@ -83,10 +82,14 @@
   .go b{display:block;font-family:'Space Grotesk',sans-serif;font-size:18px;margin:8px 0 4px}
   .go span{color:var(--mut);font-size:14px}
   .go .arr{color:var(--acc);font-weight:700;margin-top:10px;display:block}
+  .home-hero h1,.tick .n,.rec .v,.champ .who,.champ .num{font-family:var(--sys)!important}
   @media (max-width:860px){
-    .home-hero{padding:36px 24px 30px}
-    .home-hero .in{grid-template-columns:1fr}
-    .logo-disc{width:200px;order:-1;justify-self:start}
+    .home-hero{padding:26px 20px 24px;border-radius:22px}
+    .home-hero .in{grid-template-columns:1fr;gap:16px}
+    .logo-disc{width:96px;order:-1;justify-self:start;box-shadow:0 0 0 6px rgba(255,255,255,.08),0 12px 30px rgba(0,0,0,.4)}
+    .home-hero h1{font-size:34px;margin:8px 0 10px}
+    .home-hero p{font-size:16px;margin-bottom:18px}
+    .home-hero .ctas .btn{flex:1;text-align:center}
     .ticker{grid-template-columns:repeat(2,1fr)}
     .two{grid-template-columns:1fr}
     .explore{grid-template-columns:repeat(2,1fr)}
