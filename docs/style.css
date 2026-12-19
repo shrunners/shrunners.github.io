@@ -137,3 +137,7 @@ select:focus{outline:2px solid var(--acc);outline-offset:1px}
   footer{flex-direction:column;gap:6px;margin-top:32px}
 }
 @media (max-width:360px){.cards{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 15px var(--sys);color:var(--txt);background:var(--card);border:0;border-radius:980px;padding:10px 16px;cursor:pointer}
+.chip:hover{background:#FFE8DA;color:var(--acc)}
+@media (max-width:760px){.chip{flex:1 1 calc(50% - 8px);text-align:left;border-radius:12px;padding:12px 14px}}

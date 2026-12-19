@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atleta — SH Runners</title>
-<link rel="stylesheet" href="style.css?v=15">
-<script src="config.js?v=15"></script>
-<script src="common.js?v=15"></script>
-<script src="stats.js?v=15"></script>
+<link rel="stylesheet" href="style.css?v=16">
+<script src="config.js?v=16"></script>
+<script src="common.js?v=16"></script>
+<script src="stats.js?v=16"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
 <body>
@@ -21,6 +21,12 @@
     <label>Período <select id="periodo"></select></label>
   </div>
 
+  <div id="escolha" hidden>
+    <h2>Escolha um atleta</h2>
+    <p class="sub">Toque no nome para ver a evolução, a tendência até o fim do ano e as estatísticas. Da próxima vez, o site já abre em quem você escolheu.</p>
+    <div class="chips" id="chips"></div>
+  </div>
+  <div id="conteudo">
   <div class="resumo" id="resumo"></div>
   <div class="cards" id="cards"></div>
 
@@ -94,6 +100,7 @@
     </ul>
   </details>
 
+  </div>
   <footer><span>Só corridas. Sem rotas, mapas ou horários.</span><span>Powered by Strava</span></footer>
 </div>
 
@@ -469,12 +476,27 @@ SH.load().then((d) => {
   const sel = document.getElementById('atleta');
   sel.innerHTML = names.map((n) => `<option>${esc(n)}</option>`).join('');
   const want = new URLSearchParams(location.search).get('a');
-  const top = [...d.athletes].sort((x, y) => y.r.length - x.r.length)[0];
-  NAME = names.includes(want) ? want : top ? top.n : names[0];
-  sel.value = NAME;
-  sel.onchange = () => { NAME = sel.value; const u = new URL(location.href); u.searchParams.set('a', NAME); history.replaceState(null, '', u); render(); };
-  P = SH.periodSelect(document.getElementById('periodo'), d, (p) => { P = p; render(); });
-  render();
+  let saved = null; try { saved = localStorage.getItem('shr_atleta'); } catch (e) {}
+  NAME = names.includes(want) ? want : names.includes(saved) ? saved : null;
+  const pick = (n) => {
+    NAME = n; sel.value = n;
+    try { localStorage.setItem('shr_atleta', n); } catch (e) {}
+    const u = new URL(location.href); u.searchParams.set('a', n); history.replaceState(null, '', u);
+    document.getElementById('escolha').hidden = true; document.getElementById('conteudo').hidden = false;
+    render(); window.scrollTo({ top: 0 });
+  };
+  if (!NAME) {
+    sel.insertAdjacentHTML('afterbegin', '<option value="" disabled>Escolha…</option>');
+    sel.value = '';
+    document.getElementById('titulo').textContent = 'Atleta';
+    document.getElementById('conteudo').hidden = true;
+    document.getElementById('escolha').hidden = false;
+    document.getElementById('chips').innerHTML = names.map((n) => `<button type="button" class="chip">${esc(n)}</button>`).join('');
+    document.querySelectorAll('#chips .chip').forEach((b, i) => (b.onclick = () => pick(names[i])));
+  } else sel.value = NAME;
+  sel.onchange = () => pick(sel.value);
+  P = SH.periodSelect(document.getElementById('periodo'), d, (p) => { P = p; if (NAME) render(); });
+  if (NAME) render();
 }).catch((e) => { document.getElementById('status').textContent = 'Não foi possível carregar os dados agora.'; console.error(e); });
 </script>
 </body>
