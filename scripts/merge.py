@@ -30,7 +30,10 @@ for a in col["athletes"]:
         if not runs:
             continue
         cur = {"n": a["n"], "r": []}
+        if a.get("id"): cur["id"] = str(a["id"])
         data["athletes"].append(cur); by_name[a["n"]] = cur
+    if a.get("id") and cur.get("id") != str(a["id"]):
+        cur["id"] = str(a["id"]); changed += 1
     keep = [r for r in cur["r"] if not (lo <= r[0] <= hi)]
     new = sorted(keep + runs, key=lambda r: r[0])
     if new != cur["r"]:

@@ -78,7 +78,8 @@ async function callback(url, env, ctx) {
     return back("status=sem-permissao");
   }
 
-  const name = [a.firstname, a.lastname ? a.lastname[0] + "." : ""].join(" ").trim();
+  // Nome completo, como aparece no clube, para casar com o data.json
+  const name = [a.firstname, a.lastname].filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
   await env.DB.put("tok:" + a.id, JSON.stringify({
     id: a.id, name, refresh_token: tok.refresh_token, access_token: tok.access_token,
     expires_at: tok.expires_at, joined: new Date().toISOString(),
@@ -226,7 +227,7 @@ async function apiData(env) {
     if (!l) continue;
     const r = Object.values(l.runs).sort((x, y) => (x[0] < y[0] ? -1 : 1));
     pending += r.filter((x) => !x[7]).length;
-    athletes.push({ n: l.name, r: r.map((x) => x.slice(0, 7)) });
+    athletes.push({ id: k.name.slice(4), n: l.name, r: r.map((x) => x.slice(0, 7)) });
   }
   const body = JSON.stringify({ startYear: +env.START_YEAR, lastSync: await env.DB.get("meta:lastSync"), pendingMilestones: pending, athletes });
   return new Response(body, {

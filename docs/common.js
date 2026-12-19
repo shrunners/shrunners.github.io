@@ -26,13 +26,33 @@ const SH = (() => {
   };
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+  const workerOk = () => window.WORKER_URL && !window.WORKER_URL.includes("SEU-SUBDOMINIO");
+  const norm = (n) => String(n).normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
+
+  // Fontes de dados:
+  // - DATA_URL: arquivo extraído (todo o clube)
+  // - WORKER_URL: quem se conectou pela API do Strava (atualiza sozinho)
+  // Com as duas, quem está conectado usa os dados da API no lugar dos do arquivo.
   async function load() {
-    let url = "demo.json", demo = true;
-    if (window.DATA_URL) { url = window.DATA_URL + "?v=" + Date.now(); demo = false; }
-    else if (window.WORKER_URL && !window.WORKER_URL.includes("SEU-SUBDOMINIO")) { url = window.WORKER_URL + "/api/data"; demo = false; }
-    const r = await fetch(url);
-    const d = await r.json();
-    d.demo = demo;
+    if (!window.DATA_URL && !workerOk()) { const d = await (await fetch("demo.json")).json(); d.demo = true; return d; }
+    const [file, api] = await Promise.all([
+      window.DATA_URL ? fetch(window.DATA_URL + "?v=" + Date.now()).then((r) => r.json()).catch(() => null) : null,
+      workerOk() ? fetch(window.WORKER_URL + "/api/data").then((r) => (r.ok ? r.json() : null)).catch(() => null) : null,
+    ]);
+    const d = file || api || { startYear: new Date().getFullYear(), athletes: [] };
+    d.demo = false;
+    d.connected = 0;
+    if (file && api) {
+      const live = api.athletes.filter((a) => a.r.length);
+      const ids = new Set(live.map((a) => String(a.id))), names = new Set(live.map((a) => norm(a.n)));
+      const keep = file.athletes.filter((a) => !(a.id && ids.has(String(a.id))) && !names.has(norm(a.n)));
+      // Mantém o nome usado no arquivo quando o atleta já estava lá
+      const byId = new Map(file.athletes.filter((a) => a.id).map((a) => [String(a.id), a.n]));
+      live.forEach((a) => { a.n = byId.get(String(a.id)) || a.n; a.api = true; });
+      d.athletes = keep.concat(live);
+      d.connected = live.length;
+      if (api.lastSync && (!d.lastSync || api.lastSync > d.lastSync)) d.apiSync = api.lastSync;
+    } else if (api && !file) { d.athletes.forEach((a) => (a.api = true)); d.connected = d.athletes.length; }
     return d;
   }
 
@@ -160,10 +180,10 @@ const SH = (() => {
     topbar();
     hero();
     credit();
-    const links = [["index.html", "Início"], ["ranking.html", "Painel"], ["atleta.html", "Atleta"], ["semanas.html", "Km por semana"], ["registros.html", "Registros"], ["conectar.html", "Participar"]];
+    const links = [["index.html", "Início"], ["ranking.html", "Ranking"], ["atleta.html", "Atleta"], ["semanas.html", "Km por semana"], ["registros.html", "Registros"], ["conectar.html", "Participar"]];
     // No modo de dados extraídos não existe login com Strava: some o "Participar"
-    const ls = window.DATA_URL ? links.filter(([h]) => h !== "conectar.html") : links;
-    document.querySelectorAll('a[href="conectar.html"].btn').forEach((b) => { if (window.DATA_URL) b.hidden = true; });
+    const ls = workerOk() ? links : links.filter(([h]) => h !== "conectar.html");
+    document.querySelectorAll('a[href="conectar.html"].btn').forEach((b) => { if (!workerOk()) b.hidden = true; });
     document.getElementById("nav").innerHTML = ls.map(([h, t]) =>
       `<a href="${h}" ${h !== "conectar.html" ? "data-keep" : ""} ${h === active ? 'aria-current="page"' : ""}>${t}</a>`).join("");
   }
@@ -172,7 +192,8 @@ const SH = (() => {
     return (d.demo ? "Modo demonstração com dados fictícios. " : "") + d.athletes.length + (d.note ? " atletas" : " atletas conectados") +
       (d.lastSync ? " · atualizado em " + new Date(d.lastSync).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }) : "") +
       (d.pendingMilestones ? " · marcas ainda sendo calculadas para " + d.pendingMilestones + " corridas" : "") +
-      (d.note ? " · " + d.note : "");
+      (d.note ? " · " + d.note : "") +
+      (d.connected ? " · " + d.connected + (d.connected === 1 ? " atleta conectado" : " atletas conectados") + " pelo Strava, com atualização automática" : "");
   }
 
   // Tabela ordenável: cols = [[título, valorParaOrdenar, formato, menorÉmelhor]]

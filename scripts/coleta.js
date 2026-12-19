@@ -37,7 +37,7 @@
       } catch (err) { errs.push(name + ":" + w + ":" + err); }
       await new Promise(r => setTimeout(r, 500));
     }
-    out.push({ n: name, r: [...runs.values()] });
+    out.push({ id, n: name, r: [...runs.values()] });
   }
   window.__X = { errs };
   window.__C = { from: mon.toLocaleDateString("sv-SE"), to: brt(now), athletes: out };
