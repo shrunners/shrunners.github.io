@@ -85,3 +85,7 @@ Mande o link `https://shrunners.github.io/conectar.html`. Cada pessoa clica em "
 ## Ideias para depois
 - Ranking por mês e comparação do mesmo período entre anos (ex.: jan–mar 2026 x jan–mar 2027).
 - Webhook do Strava para atualizar na hora, em vez de a cada 6 horas.
+
+## Publicação do Worker
+
+O Worker `shrunners-api` está ligado a este repositório pela Cloudflare (Workers Builds): todo envio ao `main` roda `npx wrangler deploy` na pasta `worker/`, usando `worker/wrangler.toml`. O Client Secret do Strava fica guardado como segredo na Cloudflare, não no repositório.
