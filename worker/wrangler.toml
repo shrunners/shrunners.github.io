@@ -7,7 +7,7 @@ compatibility_date = "2026-12-01"
 crons = ["*/15 * * * *"]
 
 [vars]
-STRAVA_CLIENT_ID = "COLOQUE_AQUI_O_CLIENT_ID"
+STRAVA_CLIENT_ID = "228968"
 PAGES_URL = "https://shrunners.github.io"
 START_YEAR = "2026"
 
