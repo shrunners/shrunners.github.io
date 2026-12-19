@@ -1,4 +1,4 @@
-name = "sh-runners-painel"
+name = "shrunners-api"
 main = "src/index.js"
 compatibility_date = "2026-12-01"
 
@@ -14,7 +14,7 @@ START_YEAR = "2026"
 # Crie com: npx wrangler kv namespace create DB  (e cole o id abaixo)
 [[kv_namespaces]]
 binding = "DB"
-id = "COLOQUE_AQUI_O_ID_DO_KV"
+id = "1fd4e472d1c34010928d890feeab2d53"
 
 # Segredos (não ficam no repositório):
 #   npx wrangler secret put STRAVA_CLIENT_SECRET
