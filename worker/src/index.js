@@ -192,7 +192,9 @@ async function syncAll(env, force) {
     // 1) listas vencidas
     for (const id of ids) {
       const log = await env.DB.get("log:" + id, "json");
-      if (force || !log || Date.now() - (log.listedAt || 0) > LIST_EVERY_H * 3600e3) {
+      // Registros antigos (sem FC/altimetria, menos de 12 campos) são relidos na hora
+      const oldFormat = log && Object.values(log.runs || {}).some((r) => r.length < 12);
+      if (force || !log || oldFormat || Date.now() - (log.listedAt || 0) > LIST_EVERY_H * 3600e3) {
         try { lists += await syncList(env, id); } catch (e) { if (e instanceof RateLimited) throw e; }
       }
     }

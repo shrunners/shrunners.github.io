@@ -217,7 +217,8 @@ async function syncAll(env, force) {
   try {
     for (const id of ids) {
       const log = await env.DB.get("log:" + id, "json");
-      if (force || !log || Date.now() - (log.listedAt || 0) > LIST_EVERY_H * 36e5) {
+      const oldFormat = log && Object.values(log.runs || {}).some((r) => r.length < 12);
+      if (force || !log || oldFormat || Date.now() - (log.listedAt || 0) > LIST_EVERY_H * 36e5) {
         try {
           lists += await syncList(env, id);
         } catch (e) {
