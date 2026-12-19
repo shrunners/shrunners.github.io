@@ -141,3 +141,7 @@ select:focus{outline:2px solid var(--acc);outline-offset:1px}
 .chip{font:500 15px var(--sys);color:var(--txt);background:var(--card);border:0;border-radius:980px;padding:10px 16px;cursor:pointer}
 .chip:hover{background:#FFE8DA;color:var(--acc)}
 @media (max-width:760px){.chip{flex:1 1 calc(50% - 8px);text-align:left;border-radius:12px;padding:12px 14px}}
+/* Cards: todos na mesma linha no computador; no celular, 2 por linha e o último ímpar ocupa a linha toda */
+.cards{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+@media (min-width:761px){.card .big{font-size:clamp(22px,2.3vw,30px);white-space:nowrap}}
+@media (max-width:760px){.cards{grid-template-columns:1fr 1fr}.cards>.card:last-child:nth-child(odd){grid-column:1/-1}}
