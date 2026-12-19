@@ -6,10 +6,10 @@
 <title>Atleta — SH Runners</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=13">
-<script src="config.js?v=13"></script>
-<script src="common.js?v=13"></script>
-<script src="stats.js?v=13"></script>
+<link rel="stylesheet" href="style.css?v=14">
+<script src="config.js?v=14"></script>
+<script src="common.js?v=14"></script>
+<script src="stats.js?v=14"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
 <body>
@@ -45,6 +45,34 @@
   <p class="sub">Pace médio em cada faixa de distância (tempo total ÷ km total), comparando o início com o momento atual.</p>
   <div class="chart"><div style="position:relative;height:280px"><canvas id="gFaixa"></canvas></div></div>
 
+  <section id="secFc">
+    <h2>Esforço, frequência cardíaca e altimetria</h2>
+    <p class="sub" id="fcIntro"></p>
+    <div id="fcBody">
+      <div class="cards" id="fcCards"></div>
+
+      <h3 class="h3">Pace ajustado pela altimetria</h3>
+      <p class="sub">Subida custa esforço: aqui cada corrida vira o pace equivalente no plano. Pontos claros são o pace real, laranja é o ajustado. A curva cheia é a média das últimas 5 corridas e a tracejada, a tendência.</p>
+      <div class="chart"><div style="position:relative;height:320px"><canvas id="gGap"></canvas></div></div>
+      <p class="nota" id="nGap"></p>
+
+      <div id="fcHr">
+        <h3 class="h3">Eficiência aeróbia</h3>
+        <p class="sub">Metros percorridos (no plano equivalente) a cada batimento do coração. Subir com o tempo significa correr mais rápido com a mesma FC, ou com FC menor no mesmo ritmo.</p>
+        <div class="chart"><div style="position:relative;height:300px"><canvas id="gEf"></canvas></div></div>
+        <p class="nota" id="nEf"></p>
+
+        <h3 class="h3">FC × pace</h3>
+        <p class="sub">Cada ponto é uma corrida. Com o condicionamento, a nuvem desce (FC menor) e vai para a direita (mais rápido). Cinza é o início do período, laranja é o período mais recente.</p>
+        <div class="chart"><div style="position:relative;height:300px"><canvas id="gFcPace"></canvas></div></div>
+        <p class="nota" id="nFcPace"></p>
+      </div>
+
+      <h3 class="h3">Altimetria por semana</h3>
+      <div class="chart"><div style="position:relative;height:240px"><canvas id="gElev"></canvas></div></div>
+    </div>
+  </section>
+
   <h2>Início × agora</h2>
   <p class="sub">Primeiras 13 semanas do período contra as últimas 13 semanas fechadas. O teste t de Welch diz se a diferença é maior do que a variação normal entre semanas.</p>
   <div class="tbl"><table id="comp"><thead><tr><th>Indicador</th><th>Início</th><th>Agora</th><th>Mudança</th><th>A diferença é real?</th></tr></thead><tbody></tbody></table></div>
@@ -60,6 +88,10 @@
       <li><b>Pace:</b> regressão linear do pace de cada corrida (a partir de 1 km) contra a data. Atividades acima de 12:00/km contam nos km, mas ficam fora das análises de pace, porque costumam ser caminhadas. Mostramos a mudança em segundos por km a cada 30 dias.</li>
       <li><b>R²:</b> quanto da variação a tendência explica (0 a 1). Em corrida, valores baixos são comuns, porque treinos leves e fortes se alternam.</li>
       <li><b>p-valor:</b> chance de ver uma tendência desse tamanho se, na verdade, nada estivesse mudando. Abaixo de 0,05, tratamos a tendência como consistente.</li>
+      <li><b>Pace ajustado pela altimetria:</b> estimativa a partir do ganho de altitude total da corrida, contando cada metro de subida como 7 metros no plano. Não usa o perfil metro a metro, então é uma aproximação, que funciona melhor em percursos de ida e volta ou circuitos.</li>
+      <li><b>Eficiência aeróbia:</b> velocidade ajustada (metros por minuto) dividida pela FC média. Só entram corridas com FC registrada, a partir de 3 km e até 12:00/km.</li>
+      <li><b>FC no mesmo ritmo:</b> regressão da FC média contra o pace ajustado em cada metade do período; comparamos a FC prevista no pace típico da pessoa.</li>
+      <li>FC, altimetria e esforço relativo só existem para quem conectou o Strava (⚡) e quando o relógio registra esses dados.</li>
       <li>Projeções supõem que o ritmo recente continue; férias, lesões e provas mudam tudo. Use como referência, não como meta.</li>
     </ul>
   </details>
@@ -93,6 +125,7 @@ function render() {
     resumo.innerHTML = '<p class="muted">Nenhuma corrida neste período.</p>';
     ['cards', 'nSemanas', 'nAcum', 'nPace'].forEach((id) => (document.getElementById(id).innerHTML = ''));
     document.querySelector('#comp tbody').innerHTML = ''; document.querySelector('#meses tbody').innerHTML = '';
+    document.getElementById('secFc').hidden = true;
     return;
   }
 
@@ -293,6 +326,8 @@ function render() {
     tb.innerHTML = '<tr><td colspan="5" class="muted">São necessárias pelo menos 8 semanas fechadas no período.</td></tr>';
   }
 
+  fcSection(me, weeks, start, isRun);
+
   // ---------- Tabela mensal ----------
   const months = {};
   for (const r of me.runs) { const k = r[0].slice(0, 7); (months[k] = months[k] || []).push(r); }
@@ -301,6 +336,131 @@ function render() {
     const rs = months[k], km = rs.reduce((s, r) => s + r[1], 0), sec = rs.reduce((s, r) => s + r[2], 0);
     return `<tr><td>${mn[+k.slice(5) - 1]}/${k.slice(2, 4)}</td><td>${fmt.km(km)}</td><td>${rs.length}</td><td>${fmt.h(sec)}</td><td>${fmt.pace(sec / km)}</td><td>${fmt.km(Math.max(...rs.map((r) => r[1])))} km</td></tr>`;
   }).join('');
+}
+
+// ---------- FC, altimetria e esforço ----------
+// Índices do registro: 7 = FC média, 8 = FC máxima, 9 = ganho de altitude (m), 10 = esforço relativo
+const CLIMB = 7; // 1 m de subida ≈ 7 m no plano
+function fcSection(me, weeks, start, isRun) {
+  const sec = document.getElementById('secFc'); sec.hidden = false;
+  const intro = document.getElementById('fcIntro'), body = document.getElementById('fcBody');
+  const rs = me.runs.filter((r) => isRun(r) && r[1] >= 1);
+  const withElev = rs.filter((r) => r[9] != null), withHr = rs.filter((r) => r[7] > 0 && r[1] >= 3 && r[9] != null);
+  if (!withElev.length) {
+    body.hidden = true;
+    intro.innerHTML = me.api
+      ? 'Ainda não há corridas com altimetria ou frequência cardíaca neste período. Os dados aparecem depois da próxima atualização automática.'
+      : 'Disponível para quem conecta o Strava (⚡): com a conexão, o painel recebe a FC média, a altimetria e o esforço relativo de cada corrida. <a href="conectar.html">Conectar meu Strava</a>.';
+    return;
+  }
+  body.hidden = false;
+  intro.textContent = `Dados do Strava de ${withElev.length} corridas` + (withHr.length ? `, ${withHr.length} delas com frequência cardíaca.` : '. Nenhuma tem frequência cardíaca registrada.');
+  const day = (r) => (new Date(r[0] + 'T00:00:00Z') - start) / DAY;
+  const kmEq = (r) => r[1] + (CLIMB * r[9]) / 1000;
+  const gap = (r) => r[2] / kmEq(r);
+  const ef = (r) => (kmEq(r) * 1000) / (r[2] / 60) / r[7];
+  const sum = (a, f) => a.reduce((s, r) => s + f(r), 0);
+  const ma = (vals) => ST.movingAvg(vals, Math.min(5, vals.length));
+  const sorted = [...withElev].sort((a, b) => (a[0] < b[0] ? -1 : 1));
+  const xmax = Math.max(...sorted.map(day), 1), xmin = Math.max(0, Math.min(...sorted.map(day)) - 3);
+  const dLabel = (d) => fmt.date(new Date(start + d * DAY).toISOString().slice(0, 10)).slice(0, 5);
+  const xAxis = { type: 'linear', min: xmin, max: xmax, ticks: { color: C.tick, callback: dLabel, maxTicksLimit: 10 }, grid: { color: C.grid } };
+  const legend = { labels: { color: '#3D4552', boxWidth: 12, filter: (i) => !i.text.startsWith('_') } };
+
+  // Cards
+  const elevTot = sum(withElev, (r) => r[9]);
+  const cards = [['Subida acumulada', Math.round(elevTot).toLocaleString('pt-BR') + ' m', `${fmt.km(sum(withElev, (r) => r[9]) / sum(withElev, (r) => r[1]))} m de subida por km`]];
+  cards.push(['Pace ajustado médio', fmt.pace(sum(withElev, (r) => r[2]) / sum(withElev, kmEq)) + '/km', 'pace real: ' + fmt.pace(sum(withElev, (r) => r[2]) / sum(withElev, (r) => r[1])) + '/km']);
+  if (withHr.length) {
+    cards.push(['FC média', Math.round(sum(withHr, (r) => r[7] * r[2]) / sum(withHr, (r) => r[2])) + ' bpm', 'ponderada pelo tempo de corrida']);
+    const mx = Math.max(...withHr.map((r) => r[8] || 0)); if (mx) cards.push(['Maior FC registrada', mx + ' bpm', 'no período']);
+  }
+  const re = rs.filter((r) => r[10] > 0);
+  if (re.length) cards.push(['Esforço relativo', Math.round(sum(re, (r) => r[10]) / re.length), 'média por corrida, do Strava']);
+  document.getElementById('fcCards').innerHTML = cards.map(([l, b, d]) => `<div class="card"><div class="lbl">${l}</div><div class="big">${b}</div><div class="det">${d}</div></div>`).join('');
+
+  // Pace ajustado: pontos, onda (média móvel) e tendência
+  const gx = sorted.map(day), gy = sorted.map(gap);
+  const greg = sorted.length >= 8 ? ST.ols(gx, gy) : null;
+  const gma = ma(gy);
+  charts.gap = new Chart(document.getElementById('gGap'), {
+    type: 'scatter',
+    data: { datasets: [
+      { label: 'Pace real', data: sorted.map((r, i) => ({ x: gx[i], y: r[2] / r[1], r })), backgroundColor: 'rgba(154,163,175,.45)', pointRadius: 3 },
+      { label: 'Pace ajustado', data: sorted.map((r, i) => ({ x: gx[i], y: gy[i], r })), backgroundColor: 'rgba(232,89,12,.6)', pointRadius: sorted.map((r) => Math.min(8, 2 + r[1] / 4)) },
+      { type: 'line', label: 'Onda (média de 5)', data: gx.map((x, i) => ({ x, y: gma[i] })).filter((p) => p.y != null), borderColor: C.acc, borderWidth: 2.5, pointRadius: 0, tension: 0.35 },
+      ...(greg ? [{ type: 'line', label: 'Tendência', data: [xmin, xmax].map((x) => ({ x, y: greg.predict(x) })), borderColor: C.blue, borderDash: [6, 4], borderWidth: 2, pointRadius: 0 }] : []),
+    ] },
+    options: { responsive: true, maintainAspectRatio: false,
+      plugins: { legend, tooltip: { filter: (i) => i.datasetIndex < 2, callbacks: { label: (c) => { const r = c.raw.r; return `${fmt.date(r[0])} · ${fmt.km(r[1])} km · +${Math.round(r[9])} m · real ${fmt.pace(r[2] / r[1])} · ajustado ${fmt.pace(gap(r))}`; } } } },
+      scales: { x: xAxis, y: { reverse: true, ticks: { color: C.tick, stepSize: 30, callback: (v) => fmt.pace(v) }, grid: { color: C.grid }, title: { display: true, text: 'min/km', color: C.tick } } } },
+  });
+  const signPace = (v) => (v <= 0 ? '−' : '+') + fmt.pace(Math.abs(v));
+  document.getElementById('nGap').innerHTML = greg
+    ? `Tendência do pace ajustado: ${signPace(greg.b * 30)} por km a cada 30 dias (IC 95%: ${signPace(greg.ciB[0] * 30)} a ${signPace(greg.ciB[1] * 30)}) · ${ST.fmtP(greg.p)} → ${ST.evidence(greg.p)}.`
+    : 'São necessárias pelo menos 8 corridas com altimetria para calcular a tendência.';
+
+  // FC
+  document.getElementById('fcHr').hidden = withHr.length < 3;
+  if (withHr.length >= 3) {
+    const hs = [...withHr].sort((a, b) => (a[0] < b[0] ? -1 : 1));
+    const ex = hs.map(day), ey = hs.map(ef);
+    const ereg = hs.length >= 8 ? ST.ols(ex, ey) : null;
+    const ema = ma(ey);
+    charts.ef = new Chart(document.getElementById('gEf'), {
+      type: 'scatter',
+      data: { datasets: [
+        { label: 'Corridas', data: hs.map((r, i) => ({ x: ex[i], y: ey[i], r })), backgroundColor: 'rgba(47,111,214,.5)', pointRadius: hs.map((r) => Math.min(8, 2 + r[1] / 4)) },
+        { type: 'line', label: 'Onda (média de 5)', data: ex.map((x, i) => ({ x, y: ema[i] })).filter((p) => p.y != null), borderColor: C.blue, borderWidth: 2.5, pointRadius: 0, tension: 0.35 },
+        ...(ereg ? [
+          { type: 'line', label: 'Tendência', data: [xmin, xmax].map((x) => ({ x, y: ereg.predict(x) })), borderColor: C.acc, borderDash: [6, 4], borderWidth: 2, pointRadius: 0 },
+        ] : []),
+      ] },
+      options: { responsive: true, maintainAspectRatio: false,
+        plugins: { legend, tooltip: { filter: (i) => i.datasetIndex === 0, callbacks: { label: (c) => { const r = c.raw.r; return `${fmt.date(r[0])} · ${fmt.km(r[1])} km · FC ${Math.round(r[7])} · +${Math.round(r[9])} m · ${c.raw.y.toFixed(2).replace('.', ',')} m/bat`; } } } },
+        scales: { x: xAxis, y: { ticks: { color: C.tick, callback: (v) => v.toFixed(2).replace('.', ',') }, grid: { color: C.grid }, title: { display: true, text: 'metros por batimento', color: C.tick } } } },
+    });
+    const pctM = ereg ? (ereg.b * 30) / ST.mean(ey) * 100 : 0;
+    document.getElementById('nEf').innerHTML = ereg
+      ? `A eficiência ${ereg.b > 0 ? 'sobe' : 'cai'} cerca de <b>${Math.abs(pctM).toFixed(1).replace('.', ',')}% por mês</b> (${ST.fmtP(ereg.p)} → ${ST.evidence(ereg.p)}). Média no período: ${ST.mean(ey).toFixed(2).replace('.', ',')} m por batimento.`
+      : 'São necessárias pelo menos 8 corridas com FC para calcular a tendência.';
+
+    // FC x pace: metade antiga x metade recente
+    const half = Math.floor(hs.length / 2), A1 = hs.slice(0, half), A2 = hs.slice(half);
+    const pts = (a) => a.map((r) => ({ x: gap(r), y: r[7], r }));
+    charts.fp = new Chart(document.getElementById('gFcPace'), {
+      type: 'scatter',
+      data: { datasets: [
+        { label: 'Início', data: pts(A1), backgroundColor: 'rgba(154,163,175,.6)', pointRadius: 4 },
+        { label: 'Agora', data: pts(A2), backgroundColor: 'rgba(232,89,12,.65)', pointRadius: 4 },
+      ] },
+      options: { responsive: true, maintainAspectRatio: false,
+        plugins: { legend, tooltip: { callbacks: { label: (c) => { const r = c.raw.r; return `${fmt.date(r[0])} · ${fmt.km(r[1])} km · ajustado ${fmt.pace(c.raw.x)}/km · FC ${Math.round(r[7])}`; } } } },
+        scales: { x: { reverse: true, ticks: { color: C.tick, stepSize: 30, callback: (v) => fmt.pace(v) }, grid: { color: C.grid }, title: { display: true, text: 'pace ajustado (min/km) · mais rápido →', color: C.tick } },
+          y: { ticks: { color: C.tick }, grid: { color: C.grid }, title: { display: true, text: 'FC média (bpm)', color: C.tick } } } },
+    });
+    let txt = 'São necessárias pelo menos 4 corridas com FC em cada metade do período para comparar.';
+    if (A1.length >= 4 && A2.length >= 4) {
+      const ref = [...hs.map(gap)].sort((a, b) => a - b)[Math.floor(hs.length / 2)];
+      const r1 = ST.ols(A1.map(gap), A1.map((r) => r[7])), r2 = ST.ols(A2.map(gap), A2.map((r) => r[7]));
+      const h1 = Math.round(r1.predict(ref)), h2 = Math.round(r2.predict(ref)), dif = h2 - h1;
+      txt = (isFinite(dif) && Math.abs(dif) < 40)
+        ? `No pace ajustado típico (${fmt.pace(ref)}/km), a FC estimada foi de <b>${Math.round(h1)} bpm</b> no início para <b>${Math.round(h2)} bpm</b> agora (${dif > 0 ? "+" : dif < 0 ? "−" : ""}${Math.abs(dif)} bpm). ${dif < -1 ? 'Coração trabalhando menos para o mesmo ritmo: sinal de melhora aeróbia.' : dif > 1 ? 'FC mais alta para o mesmo ritmo: pode ser cansaço, calor ou treino mais intenso.' : 'Praticamente igual.'}`
+        : 'As corridas ainda variam demais para uma comparação confiável.';
+    }
+    document.getElementById('nFcPace').innerHTML = txt;
+  }
+
+  // Altimetria por semana
+  const idx = new Map(weeks.map((w, i) => [w.mon, i]));
+  const wk = new Array(weeks.length).fill(0);
+  for (const r of withElev) { const d = new Date(r[0] + 'T00:00:00Z'); const m = new Date(d - ((d.getUTCDay() + 6) % 7) * DAY).toISOString().slice(0, 10); if (idx.has(m)) wk[idx.get(m)] += r[9]; }
+  charts.el = new Chart(document.getElementById('gElev'), {
+    type: 'bar',
+    data: { labels: weeks.map((w) => w.label), datasets: [{ label: 'Subida (m)', data: wk.map(Math.round), backgroundColor: 'rgba(17,17,17,.75)', borderRadius: 3 }] },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { title: (c) => weeks[c[0].dataIndex].title, label: (c) => c.raw + ' m de subida' } } },
+      scales: { x: { grid: { display: false }, ticks: { color: C.tick, maxRotation: 0, autoSkip: true, maxTicksLimit: 13 } }, y: { grid: { color: C.grid }, ticks: { color: C.tick, callback: (v) => v + ' m' } } } },
+  });
 }
 
 SH.nav('atleta.html');

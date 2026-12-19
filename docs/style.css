@@ -68,3 +68,4 @@ footer .credit{flex-basis:100%;padding-top:12px;border-top:1px solid var(--line)
 footer .credit a{color:inherit}
 footer .credit .fale{font:inherit;color:var(--acc);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 .api{font-size:13px;cursor:help}
+.h3{font-family:"Space Grotesk",sans-serif;font-size:19px;margin:28px 0 4px}

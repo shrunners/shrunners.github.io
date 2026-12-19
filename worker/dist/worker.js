@@ -8,7 +8,21 @@ function toRecord(a, old) {
   const km = a.distance / 1e3;
   const pace = a.moving_time / km;
   if (pace < 170) return null;
-  const rec = [a.start_date_local.slice(0, 10), Math.round(km * 100) / 100, a.moving_time, null, null, null, null, 0];
+  const num = (v, d = 0) => typeof v === "number" && isFinite(v) ? Math.round(v * 10 ** d) / 10 ** d : null;
+  const rec = [
+    a.start_date_local.slice(0, 10),
+    Math.round(km * 100) / 100,
+    a.moving_time,
+    null,
+    null,
+    null,
+    null,
+    0,
+    a.has_heartrate ? num(a.average_heartrate, 1) : null,
+    a.has_heartrate ? num(a.max_heartrate) : null,
+    num(a.total_elevation_gain),
+    num(a.suffer_score)
+  ];
   if (old && old[7]) for (let i = 3; i <= 7; i++) rec[i] = old[i];
   if (km < 4.9) rec[7] = 1;
   return rec;
@@ -242,7 +256,7 @@ async function apiData(env) {
     if (!l) continue;
     const r = Object.values(l.runs).sort((x, y) => x[0] < y[0] ? -1 : 1);
     pending += r.filter((x) => !x[7]).length;
-    athletes.push({ id: k.name.slice(4), n: l.name, r: r.map((x) => x.slice(0, 7)) });
+    athletes.push({ id: k.name.slice(4), n: l.name, r: r.map((x) => x.slice(0, 7).concat([x[8] ?? null, x[9] ?? null, x[10] ?? null, x[11] ?? null])) });
   }
   const body = JSON.stringify({ startYear: +env.START_YEAR, lastSync: await env.DB.get("meta:lastSync"), pendingMilestones: pending, athletes });
   return new Response(body, {

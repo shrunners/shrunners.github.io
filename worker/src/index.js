@@ -227,7 +227,7 @@ async function apiData(env) {
     if (!l) continue;
     const r = Object.values(l.runs).sort((x, y) => (x[0] < y[0] ? -1 : 1));
     pending += r.filter((x) => !x[7]).length;
-    athletes.push({ id: k.name.slice(4), n: l.name, r: r.map((x) => x.slice(0, 7)) });
+    athletes.push({ id: k.name.slice(4), n: l.name, r: r.map((x) => x.slice(0, 7).concat([x[8] ?? null, x[9] ?? null, x[10] ?? null, x[11] ?? null])) });
   }
   const body = JSON.stringify({ startYear: +env.START_YEAR, lastSync: await env.DB.get("meta:lastSync"), pendingMilestones: pending, athletes });
   return new Response(body, {
