@@ -6,9 +6,9 @@
 <title>Participar do painel — SH Runners</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
-<script src="config.js?v=12"></script>
-<script src="common.js?v=12"></script>
+<link rel="stylesheet" href="style.css?v=13">
+<script src="config.js?v=13"></script>
+<script src="common.js?v=13"></script>
 </head>
 <body>
 <div class="wrap">
@@ -32,6 +32,9 @@
     </p>
     <p class="muted">Você pode sair quando quiser por aqui, ou revogando o acesso em Strava › Configurações › Meus aplicativos. Os dados que vieram da conexão são apagados na hora. Se também não quiser aparecer na atualização manual do clube, use o “Fale conosco” no rodapé.</p>
   </div>
+  <h2>Quem já está conectado</h2>
+  <p class="sub">Essas pessoas aparecem com ⚡ no ranking e têm as corridas atualizadas sozinhas.</p>
+  <div class="box" id="conectados"><p class="muted">Carregando…</p></div>
   <p style="margin-top:24px"><a href="./">← Voltar ao início</a></p>
   <footer><span></span><span>Powered by Strava</span></footer>
 </div>
@@ -47,6 +50,12 @@ const text = {
   'sem-permissao': () => 'Para participar, é preciso permitir a leitura das atividades. Tente de novo e deixe essa opção marcada.',
   erro: () => 'Algo deu errado. Tente de novo em alguns minutos.',
 }[q.get('status')];
+fetch(window.WORKER_URL + '/api/data').then((r) => r.json()).then((d) => {
+  const n = d.athletes.map((a) => a.n).sort((x, y) => x.localeCompare(y, 'pt-BR'));
+  document.getElementById('conectados').innerHTML = n.length
+    ? '<p><b>' + n.length + (n.length === 1 ? ' atleta' : ' atletas') + '</b> de 10 vagas por enquanto:</p><ul>' + n.map((x) => '<li>⚡ ' + SH.esc(x) + '</li>').join('') + '</ul>'
+    : '<p class="muted">Ninguém se conectou ainda. Seja o primeiro!</p>';
+}).catch(() => { document.getElementById('conectados').innerHTML = '<p class="muted">Não foi possível carregar a lista agora.</p>'; });
 if (text) { const m = document.getElementById('msg'); m.className = 'msg'; m.textContent = text(); }
 </script>
 </body>

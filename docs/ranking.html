@@ -6,9 +6,9 @@
 <title>SH Runners — Painel do clube</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=12">
-<script src="config.js?v=12"></script>
-<script src="common.js?v=12"></script>
+<link rel="stylesheet" href="style.css?v=13">
+<script src="config.js?v=13"></script>
+<script src="common.js?v=13"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
 <body>
@@ -67,7 +67,8 @@ function render(p) {
 
   // Ranking
   SH.sortable(document.getElementById('ranking'), [
-    ['#', null], ['Atleta', (a) => a.name, (v) => `<a href="atleta.html?a=${encodeURIComponent(v)}&p=${document.getElementById('periodo').value}">${esc(v)}</a>`], ['Km', (a) => a.km, fmt.km], ['Corridas', (a) => a.n],
+    ['#', null], ['Atleta', (a) => a.name, (v) => `<a href="atleta.html?a=${encodeURIComponent(v)}&p=${document.getElementById('periodo').value}">${esc(v)}</a>` +
+      (A.some((a) => a.api && a.name === v) ? ' <span class="api" title="Conectado pelo Strava: atualiza sozinho">⚡</span>' : '')], ['Km', (a) => a.km, fmt.km], ['Corridas', (a) => a.n],
     ['Semanas ativas', (a) => a.active], ['Média km/sem', (a) => a.avgWeek, fmt.km], ['Tempo', (a) => a.sec, fmt.h],
     ['Pace médio', (a) => a.pace, fmt.pace, true], ['Maior corrida', (a) => a.longest, (v) => fmt.km(v) + ' km'],
     ['Vezes em 1º', (a) => a.firsts, (v) => v || 0],

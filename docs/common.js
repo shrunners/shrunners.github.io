@@ -120,7 +120,7 @@ const SH = (() => {
         if (r[1] >= 21) halves++; if (r[1] >= 42) fulls++;
         for (let k = 0; k < 4; k++) if (r[3 + k] && (!best[k] || r[3 + k] < best[k])) { best[k] = r[3 + k]; bestDate[k] = r[0]; }
       }
-      return { name: a.n, runs, wk: wk.map((v) => Math.round(v * 100) / 100), km: Math.round(km * 100) / 100, sec, n: runs.length,
+      return { name: a.n, api: !!a.api, runs, wk: wk.map((v) => Math.round(v * 100) / 100), km: Math.round(km * 100) / 100, sec, n: runs.length,
         longest, halves, fulls, best, bestDate, pace: km ? sec / km : 0, active: wk.filter((v) => v > 0).length, firsts: 0 };
     }).filter((a) => a.n > 0);
     const leader = weeks.map((w, i) => {
