@@ -15,7 +15,7 @@
 import { toRecord, applyEfforts } from "./aggregate.js";
 
 const STRAVA = "https://www.strava.com";
-const LIST_EVERY_H = 1; // relê a lista de cada atleta a cada hora (o cron roda a cada 15 min)        // de quantas em quantas horas a lista de cada atleta é relida
+const LIST_EVERY_H = 1;        // de quantas em quantas horas a lista de cada atleta é relida (o cron roda a cada 15 min)
 const DETAIL_PER_RUN = 40;     // detalhes (marcas) lidos por execução do cron
 const DETAIL_PER_DAY = 500;    // teto diário de detalhes, para ficar longe do limite da API
 
