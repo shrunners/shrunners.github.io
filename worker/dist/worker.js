@@ -38,7 +38,7 @@ function applyEfforts(rec, detail) {
 
 // worker/src/index.js
 var STRAVA = "https://www.strava.com";
-var LIST_EVERY_H = 6;
+var LIST_EVERY_H = 1;
 var DETAIL_PER_RUN = 40;
 var DETAIL_PER_DAY = 500;
 var index_default = {

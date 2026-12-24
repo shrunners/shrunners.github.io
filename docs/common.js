@@ -48,7 +48,13 @@ const SH = (() => {
       const keep = file.athletes.filter((a) => !(a.id && ids.has(String(a.id))) && !names.has(norm(a.n)));
       // Mantém o nome usado no arquivo quando o atleta já estava lá
       const byId = new Map(file.athletes.filter((a) => a.id).map((a) => [String(a.id), a.n]));
-      live.forEach((a) => { a.n = byId.get(String(a.id)) || a.n; a.api = true; });
+      const fileById = new Map(file.athletes.filter((a) => a.id).map((a) => [String(a.id), a]));
+      live.forEach((a) => {
+        const f = fileById.get(String(a.id));
+        a.n = byId.get(String(a.id)) || a.n; a.api = true;
+        // Se a coleta manual for mais recente que a última leitura da API, completa com as corridas novas
+        if (f) { const last = a.r.reduce((m, r) => (r[0] > m ? r[0] : m), ""); const extra = f.r.filter((r) => r[0] > last); if (extra.length) a.r = a.r.concat(extra); }
+      });
       d.athletes = keep.concat(live);
       d.connected = live.length;
       if (api.lastSync && (!d.lastSync || api.lastSync > d.lastSync)) d.apiSync = api.lastSync;
