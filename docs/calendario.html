@@ -41,6 +41,11 @@
   .prova .lk{display:flex;gap:14px;margin-top:8px;font-size:14px}
   .prova .lk a{color:var(--acc);text-decoration:none;font-weight:600}
   .prova .lk a.f{color:var(--dim);font-weight:500}
+  .preco{max-width:440px;background:#fff;border-radius:12px;padding:8px 12px;margin:6px 0 4px;font-size:14px}
+  .preco .lt{font-size:12px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+  .preco .it{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
+  .preco .it b{font-weight:600;white-space:nowrap}
+  .preco .po{font-size:12px;color:var(--dim);margin-top:4px}
   .vazio{color:var(--dim);padding:20px 0}
   @media (max-width:760px){.next{grid-template-columns:auto 1fr;gap:14px;padding:16px}.next .nm{font-size:20px}.next .btn{grid-column:1/-1;text-align:center}.next .cd{padding:8px 12px}.next .cd b{font-size:28px}}
 </style>
@@ -80,6 +85,11 @@ function insc(p) {
   if (i.status === "abertas") return ["ok", i.ate ? "Inscrições abertas até " + fmt.date(i.ate).slice(0, 5) : "Inscrições abertas"];
   return ["dis", "Inscrições a divulgar"];
 }
+function preco(p) {
+  const v = p.preco;
+  if (!v || insc(p)[0] === "fim") return "";
+  return `<div class="preco"><div class="lt">${esc(v.lote)}</div>${v.itens.map(([a, b]) => `<div class="it"><span>${esc(a)}</span><b>${esc(b)}</b></div>`).join("")}${v.obs ? `<div class="po">${esc(v.obs)}</div>` : ""}</div>`;
+}
 function card(p) {
   const [cls, txt] = insc(p);
   const d = p.data ? new Date(p.data + "T12:00:00") : null;
@@ -91,6 +101,7 @@ function card(p) {
     <div class="loc">${esc(p.cidade)}${p.dataTexto ? " · " + esc(p.dataTexto) : ""}${falta != null ? ` · faltam ${falta} dias` : ""}</div>
     <div class="meta"><span class="pill ${cls}">${txt}</span><span class="pill">${esc(p.distancias)}</span></div>
     ${p.inscricoes && p.inscricoes.texto ? `<div class="obs">${esc(p.inscricoes.texto)}</div>` : ""}
+    ${preco(p)}
     <div class="lk">${p.link ? `<a href="${p.link}" target="_blank" rel="noopener">Site da prova ↗</a>` : ""}${p.fonte ? `<a class="f" href="${p.fonte}" target="_blank" rel="noopener">Fonte</a>` : ""}</div>
   </div></div>`;
 }
@@ -115,6 +126,7 @@ function render() {
 
 SH.nav("calendario.html");
 fetch("calendario.json?v=" + Date.now()).then((r) => r.json()).then((c) => {
+  c.provas = c.provas.filter((p) => !p.oculta);
   C = c;
   document.getElementById("status").textContent = `${c.provas.length} provas · atualizado em ${fmt.date(c.atualizado)}`;
   document.getElementById("aviso").textContent = c.aviso;
