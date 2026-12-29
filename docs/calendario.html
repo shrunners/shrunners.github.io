@@ -47,6 +47,7 @@
   .preco .it b{font-weight:600;white-space:nowrap}
   .preco .po{font-size:12px;color:var(--dim);margin-top:4px}
   .buy{display:inline-block;background:var(--acc);color:#fff!important;border-radius:980px;padding:7px 14px;font-weight:600}
+  .buy.ts{background:#fff;color:var(--acc)!important;box-shadow:inset 0 0 0 1.5px var(--acc)}
   .vazio{color:var(--dim);padding:20px 0}
   @media (max-width:760px){.next{grid-template-columns:auto 1fr;gap:14px;padding:16px}.next .nm{font-size:20px}.next .btn{grid-column:1/-1;text-align:center}.next .cd{padding:8px 12px}.next .cd b{font-size:28px}}
 </style>
@@ -104,7 +105,7 @@ function card(p) {
     ${p.inscricoes && p.inscricoes.texto ? `<div class="obs">${esc(p.inscricoes.texto)}</div>` : ""}
     ${preco(p)}
     ${p.inscricaoDica && cls === "ok" ? `<div class="obs">${esc(p.inscricaoDica)}</div>` : ""}
-    <div class="lk">${p.inscricao && cls === "ok" ? `<a class="buy" href="${p.inscricao}" target="_blank" rel="noopener">Fazer inscrição ↗</a>` : ""}${p.link ? `<a href="${p.link}" target="_blank" rel="noopener">Site da prova ↗</a>` : ""}${p.fonte ? `<a class="f" href="${p.fonte}" target="_blank" rel="noopener">Fonte</a>` : ""}</div>
+    <div class="lk">${p.inscricao && cls === "ok" ? `<a class="buy" href="${p.inscricao}" target="_blank" rel="noopener">${p.inscricao === p.ticketsports ? "Inscrição na Ticket Sports ↗" : "Fazer inscrição ↗"}</a>` : ""}${p.ticketsports && p.ticketsports !== p.inscricao && cls === "ok" ? `<a class="buy ts" href="${p.ticketsports}" target="_blank" rel="noopener">Ticket Sports ↗</a>` : ""}${p.link ? `<a href="${p.link}" target="_blank" rel="noopener">Site da prova ↗</a>` : ""}${p.fonte ? `<a class="f" href="${p.fonte}" target="_blank" rel="noopener">Fonte</a>` : ""}</div>
   </div></div>`;
 }
 function render() {

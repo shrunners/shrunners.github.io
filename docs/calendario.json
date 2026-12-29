@@ -124,8 +124,8 @@
     "obs": "Valores do promocional ao 3º lote · inscrições até 09/03/2027 · 10% de desconto para quem correu em 2026",
     "fonte": "https://ncnews.com.br/?p=88295"
    },
-   "inscricao": "https://www.ticketsports.com.br/",
-   "inscricaoDica": "Na Ticket Sports, busque “Maratona Internacional do Paraná”"
+   "inscricao": "https://www.ticketsports.com.br/e/maratona-internacional-do-parana-2027-88364",
+   "ticketsports": "https://www.ticketsports.com.br/e/maratona-internacional-do-parana-2027-88364"
   },
   {
    "nome": "Circuito Curitiba de Corridas de Rua",
@@ -191,23 +191,30 @@
    "nome": "Meia Maratona Internacional de Curitiba",
    "cidade": "Curitiba",
    "regiao": "curitiba",
-   "data": null,
-   "dataTexto": "Data no site oficial",
-   "mes": "2027-07",
+   "data": "2027-06-20",
+   "dataTexto": "Rock Edition · Centro Cívico",
+   "mes": "2027-06",
    "distancias": "5 km, 10 km e 21 km",
    "inscricoes": {
     "status": "abertas",
-    "texto": "Abertas desde novembro de 2026"
+    "ate": "2027-06-11",
+    "texto": "Até 11/06/2027 · 10 mil vagas"
    },
    "link": "https://www.meiadecuritiba.com.br/",
    "fonte": "https://www.bemparana.com.br/esportes/inscricoes-para-meia-maratona-internacional-de-curitiba-edicao-2027-ja-estao-abertas/",
    "preco": {
-    "lote": "Valor não encontrado",
-    "itens": [],
-    "obs": "Confira no site oficial",
-    "fonte": null
+    "lote": "Lote 2 (até o inscrito 4.000) · lote 1 esgotado",
+    "itens": [
+     [
+      "Valores do lote 2",
+      "R$ 179,90 a R$ 259,90"
+     ]
+    ],
+    "obs": "Lote 3: R$ 189,90 a R$ 279,90 · + taxas",
+    "fonte": "https://www.meiadecuritiba.com.br/inscricao"
    },
-   "inscricao": "https://www.meiadecuritiba.com.br/"
+   "inscricao": "https://www.meiadecuritiba.com.br/inscricao",
+   "ticketsports": "https://www.ticketsports.com.br/e/meia-maratona-internacional-de-curitiba-2027-88966"
   },
   {
    "nome": "Maratona Internacional de Floripa",
@@ -249,7 +256,8 @@
     "obs": "Lote 4 a partir de 13/01: 42 km R$ 265, 21 km R$ 245, 5 km R$ 150",
     "fonte": "https://www.ticketsports.com.br/e/maratona-internacional-de-floripa-fibra-2027-88278"
    },
-   "inscricao": "https://www.ticketsports.com.br/e/maratona-internacional-de-floripa-fibra-2027-88278"
+   "inscricao": "https://www.ticketsports.com.br/e/maratona-internacional-de-floripa-fibra-2027-88278",
+   "ticketsports": "https://www.ticketsports.com.br/e/maratona-internacional-de-floripa-fibra-2027-88278"
   },
   {
    "nome": "Maratona Internacional de Foz do Iguaçu",
