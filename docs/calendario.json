@@ -1,0 +1,156 @@
+{
+  "atualizado": "2026-12-29",
+  "aviso": "Datas e inscrições pesquisadas em notícias e sites oficiais. Sempre confira no site da prova antes de se inscrever.",
+  "provas": [
+    {
+      "nome": "1ª Corrida SH Runners",
+      "cidade": "Curitiba",
+      "regiao": "curitiba",
+      "data": null,
+      "dataTexto": "Data a definir",
+      "distancias": "A definir",
+      "inscricoes": { "status": "a_divulgar", "texto": "Em organização pelo grupo" },
+      "destaque": true
+    },
+    {
+      "nome": "Batel Run",
+      "cidade": "Curitiba",
+      "regiao": "curitiba",
+      "data": "2027-01-31",
+      "distancias": "5 km e 10 km",
+      "inscricoes": { "status": "abertas", "ate": "2027-01-25", "texto": "Até 25/01 ou até 3.500 inscritos" },
+      "fonte": "https://www.bemparana.com.br/esportes/ano-novo-novas-corridas-batel-run-abre-inscricoes-para-sua-11a-edicao-em-curitiba/"
+    },
+    {
+      "nome": "Corridas Sanepar · Guaratuba",
+      "cidade": "Guaratuba",
+      "regiao": "litoral",
+      "data": "2027-01-31",
+      "distancias": "5 km, 10 km e caminhada",
+      "inscricoes": { "status": "abertas", "texto": "Abertas desde 17/12/2026" },
+      "link": "https://www.corridassanepar.com.br/",
+      "fonte": "https://www.parana.pr.gov.br/aen/Noticia/Guaratuba-e-Matinhos-abrem-circuito-Corridas-Sanepar-2027-inscricoes-ja-estao-abertas"
+    },
+    {
+      "nome": "Corridas Sanepar · Matinhos",
+      "cidade": "Matinhos (Praia Mansa de Caiobá)",
+      "regiao": "litoral",
+      "data": "2027-02-07",
+      "distancias": "5 km, 10 km e caminhada",
+      "inscricoes": { "status": "abertas", "texto": "Abertas desde 17/12/2026" },
+      "link": "https://www.corridassanepar.com.br/",
+      "fonte": "https://www.parana.pr.gov.br/aen/Noticia/Guaratuba-e-Matinhos-abrem-circuito-Corridas-Sanepar-2027-inscricoes-ja-estao-abertas"
+    },
+    {
+      "nome": "Meia de Curita",
+      "cidade": "Curitiba",
+      "regiao": "curitiba",
+      "data": null,
+      "dataTexto": "Março (a confirmar)",
+      "mes": "2027-03",
+      "distancias": "5 km, 10 km e 21 km",
+      "inscricoes": { "status": "a_divulgar", "texto": "Em 2026 a prova foi em 8/3" },
+      "link": "https://globalvita.com.br/meiadecurita",
+      "fonte": "https://www.bemparana.com.br/bem-estar/corrida-de-rua-vai-reunir-10-mil-pessoas-em-curitiba-no-dia-da-mulher/"
+    },
+    {
+      "nome": "Maratona Internacional do Paraná",
+      "cidade": "Guaratuba",
+      "regiao": "litoral",
+      "data": "2027-03-28",
+      "dataTexto": "26 a 28/03 (feriado de Páscoa)",
+      "distancias": "5 km, 10 km, 21 km e 42 km",
+      "inscricoes": { "status": "abertas", "abertura": "2026-09-16", "texto": "Abertas desde 16/09/2026 (Ticket Sports)" },
+      "link": "https://www.ticketsports.com.br/",
+      "fonte": "https://www.bandab.com.br/esporte/corridas/maratona-internacional-do-parana-novidades-2027/"
+    },
+    {
+      "nome": "Circuito Curitiba de Corridas de Rua",
+      "cidade": "Curitiba",
+      "regiao": "curitiba",
+      "data": null,
+      "dataTexto": "Calendário 2027 a divulgar",
+      "mes": "2027-03",
+      "distancias": "5 km e 10 km · gratuito",
+      "inscricoes": { "status": "a_divulgar", "texto": "Prefeitura (Smelj). Em 2026 foram 5 etapas, a 1ª em 22/3" },
+      "fonte": "https://www.curitiba.pr.gov.br/noticias/prefeitura-divulga-datas-do-circuito-curitiba-de-corridas-de-rua-2026/81800"
+    },
+    {
+      "nome": "Corrida das Nascentes do Iguaçu",
+      "cidade": "Curitiba e região metropolitana",
+      "regiao": "curitiba",
+      "data": "2027-04-25",
+      "distancias": "Revezamento de 100 km (equipes, quartetos e duplas)",
+      "inscricoes": { "status": "a_divulgar" },
+      "fonte": "https://www.curitiba.pr.gov.br/noticias/prefeito-eduardo-pimentel-lanca-a-corrida-das-nascentes-do-iguacu-2027/86409"
+    },
+    {
+      "nome": "Meia Maratona das Cataratas",
+      "cidade": "Foz do Iguaçu (Parque Nacional)",
+      "regiao": "foz",
+      "data": "2027-05-16",
+      "dataTexto": "15 e 16/05",
+      "distancias": "10,5 km e 21 km · Desafio da Onça",
+      "inscricoes": { "status": "abertas", "abertura": "2026-12-21", "texto": "Abertas desde 21/12/2026 (lote promocional esgotado)" },
+      "link": "https://meiamaratona.cataratasdoiguacu.com.br/",
+      "fonte": "https://prensamercosur.org/2026/12/21/brasil-vagas-promocionais-da-18a-meia-maratona-das-cataratas-acabam-em-um-quarto-de-hora/"
+    },
+    {
+      "nome": "Meia Maratona Internacional de Curitiba",
+      "cidade": "Curitiba",
+      "regiao": "curitiba",
+      "data": null,
+      "dataTexto": "Data no site oficial",
+      "mes": "2027-07",
+      "distancias": "5 km, 10 km e 21 km",
+      "inscricoes": { "status": "abertas", "texto": "Abertas desde novembro de 2026" },
+      "link": "https://www.meiadecuritiba.com.br/",
+      "fonte": "https://www.bemparana.com.br/esportes/inscricoes-para-meia-maratona-internacional-de-curitiba-edicao-2027-ja-estao-abertas/"
+    },
+    {
+      "nome": "Maratona Internacional de Floripa",
+      "cidade": "Florianópolis (SC)",
+      "regiao": "fora",
+      "data": "2027-08-29",
+      "dataTexto": "28 e 29/08",
+      "distancias": "5 km, 21 km e 42 km (formato de 2026)",
+      "inscricoes": { "status": "abertas", "texto": "Abertas desde setembro de 2026 (Ticket Sports)" },
+      "link": "https://www.ticketsports.com.br/",
+      "fonte": "https://www.nsctotal.com.br/?p=8028425"
+    },
+    {
+      "nome": "Maratona Internacional de Foz do Iguaçu",
+      "cidade": "Foz do Iguaçu (Itaipu → Cataratas)",
+      "regiao": "foz",
+      "data": null,
+      "dataTexto": "Setembro (a confirmar)",
+      "mes": "2027-09",
+      "distancias": "42 km, revezamento, 10 km e 5 km",
+      "inscricoes": { "status": "a_divulgar", "texto": "Sesc PR. Em 2026 a prova foi em 27/9" },
+      "link": "https://www.sescpr.com.br/maratona",
+      "fonte": "https://www.bemparana.com.br/bem-estar/turismo/parque-nacional-iguacu-visitacao/"
+    },
+    {
+      "nome": "Maratona de Curitiba",
+      "cidade": "Curitiba",
+      "regiao": "curitiba",
+      "data": null,
+      "dataTexto": "Novembro (a confirmar)",
+      "mes": "2027-11",
+      "distancias": "5 km, 10 km, 21 km e 42 km",
+      "inscricoes": { "status": "a_divulgar", "texto": "Em 2026 abriram em junho; prova em 15/11" },
+      "link": "https://maratonadecuritiba.com.br/",
+      "fonte": "https://www.bemparana.com.br/esportes/maratona-de-curitiba-abre-inscricoes-para-a-edicao-2026-veja-como-participar/"
+    },
+    {
+      "nome": "Corrida Internacional de São Silvestre",
+      "cidade": "São Paulo (SP)",
+      "regiao": "fora",
+      "data": "2027-12-31",
+      "distancias": "15 km",
+      "inscricoes": { "status": "a_divulgar", "texto": "Em 2026 abriram em 30/09 e esgotaram rápido" },
+      "link": "https://www.saosilvestre.com.br/",
+      "fonte": "https://querobolsa.com.br/revista/sao-silvestre-2026-como-a-tecnologia-pode-auxiliar-quem-vai-participar-da-prova"
+    }
+  ]
+}

@@ -164,9 +164,10 @@ const SH = (() => {
     "atleta.html": '<path d="M3 17l5-6 4 4 8-9M14 6h6v6"/>',
     "semanas.html": '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>',
     "registros.html": '<path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/>',
+    "calendario.html": '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
   };
   const svg = (h) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[h]}</svg>`;
-  const TABS = [["index.html", "Início"], ["ranking.html", "Ranking"], ["atleta.html", "Atleta"], ["semanas.html", "Km por semana", "Semanas"], ["registros.html", "Registros"]];
+  const TABS = [["index.html", "Início"], ["ranking.html", "Ranking"], ["atleta.html", "Atleta"], ["semanas.html", "Km por semana", "Semanas"], ["registros.html", "Registros"], ["calendario.html", "Calendário", "Provas"]];
 
   function topbar(active) {
     if (document.querySelector(".topbar")) return;

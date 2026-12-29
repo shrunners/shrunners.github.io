@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendário de corridas — SH Runners</title>
+<link rel="icon" href="https://dgalywyr863hv.cloudfront.net/pictures/clubs/1890271/42501795/1/large.jpg">
+<link rel="stylesheet" href="style.css?v=21">
+<script src="config.js?v=21"></script>
+<script src="common.js?v=21"></script>
+<style>
+  .chips.filtros{margin:4px 0 6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .chips.filtros::-webkit-scrollbar{display:none}
+  .chips.filtros .chip{flex:none;border-radius:980px;padding:8px 14px;text-align:center}
+  .chip[aria-pressed="true"]{background:var(--txt);color:#fff}
+  .tgl{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mut);margin:6px 0 4px;cursor:pointer}
+  .tgl input{width:18px;height:18px;accent-color:var(--acc)}
+  .next{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;background:#111;color:#fff;border-radius:22px;padding:20px 22px;margin:14px 0 6px}
+  .next .lb{color:#FF8A3D;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+  .next .nm{font-size:24px;font-weight:700;letter-spacing:-.02em;margin:4px 0 2px}
+  .next .sm{color:#C8CCD3;font-size:14px}
+  .next .cd{text-align:center;background:rgba(255,255,255,.08);border-radius:16px;padding:10px 16px}
+  .next .cd b{display:block;font-size:34px;line-height:1;color:#FF8A3D}
+  .next .cd span{font-size:12px;color:#C8CCD3}
+  .mes{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:26px 0 8px}
+  .prova{display:grid;grid-template-columns:64px 1fr;gap:14px;background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:10px}
+  .prova.dest{background:#FFF1E8;box-shadow:inset 0 0 0 1.5px var(--acc)}
+  .dt{background:#fff;border-radius:14px;text-align:center;padding:8px 0;align-self:start}
+  .dt b{display:block;font-size:24px;line-height:1.05;font-weight:700}
+  .dt span{display:block;font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+  .dt.q b{font-size:20px;color:var(--dim)}
+  .prova h3{margin:0 0 2px;font-size:17px;letter-spacing:-.01em}
+  .prova .loc{color:var(--dim);font-size:14px}
+  .prova .meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
+  .pill{font-size:12px;font-weight:600;border-radius:980px;padding:4px 10px;background:#fff;color:var(--mut)}
+  .pill.ok{background:#E3F6E9;color:#147A3D}
+  .pill.em{background:#FFF4D6;color:#8A5A00}
+  .pill.fim{background:#ECECF0;color:#6E6E73}
+  .pill.dis{background:#fff;color:var(--txt)}
+  .prova .obs{font-size:13px;color:var(--dim)}
+  .prova .lk{display:flex;gap:14px;margin-top:8px;font-size:14px}
+  .prova .lk a{color:var(--acc);text-decoration:none;font-weight:600}
+  .prova .lk a.f{color:var(--dim);font-weight:500}
+  .vazio{color:var(--dim);padding:20px 0}
+  @media (max-width:760px){.next{grid-template-columns:auto 1fr;gap:14px;padding:16px}.next .nm{font-size:20px}.next .btn{grid-column:1/-1;text-align:center}.next .cd{padding:8px 12px}.next .cd b{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kicker">SH RUNNERS</div>
+  <h1>Calendário de corridas</h1>
+  <p id="status"></p>
+  <nav id="nav"></nav>
+
+  <div class="chips filtros" id="filtros"></div>
+  <label class="tgl"><input type="checkbox" id="soAbertas"> Só provas com inscrições abertas</label>
+
+  <div id="proxima"></div>
+  <div id="lista"></div>
+
+  <footer>
+    <span id="aviso"></span>
+    <span>Achou uma prova que falta? Use o “Fale conosco”.</span>
+  </footer>
+</div>
+<script>
+const { fmt, esc } = SH;
+const REG = [["todas", "Todas"], ["curitiba", "Curitiba e região"], ["litoral", "Litoral"], ["foz", "Foz do Iguaçu"], ["fora", "Fora do Paraná"]];
+const MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+const DIAS = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
+const today = SH.todayStr();
+const days = (a, b) => Math.round((new Date(b) - new Date(a)) / 864e5);
+let C, reg = "todas";
+
+function insc(p) {
+  const i = p.inscricoes || {};
+  if (p.data && p.data < today) return ["fim", "Prova realizada"];
+  if (i.ate && i.ate < today) return ["fim", "Inscrições encerradas"];
+  if (i.abertura && i.abertura > today) return ["em", "Inscrições abrem em " + fmt.date(i.abertura).slice(0, 5)];
+  if (i.status === "abertas") return ["ok", i.ate ? "Inscrições abertas até " + fmt.date(i.ate).slice(0, 5) : "Inscrições abertas"];
+  return ["dis", "Inscrições a divulgar"];
+}
+function card(p) {
+  const [cls, txt] = insc(p);
+  const d = p.data ? new Date(p.data + "T12:00:00") : null;
+  const dt = d ? `<div class="dt"><b>${d.getDate()}</b><span>${MESES[d.getMonth()].slice(0, 3)} · ${DIAS[d.getDay()]}</span></div>`
+               : `<div class="dt q"><b>?</b><span>${p.mes ? MESES[+p.mes.slice(5, 7) - 1].slice(0, 3) : "a definir"}</span></div>`;
+  const falta = p.data && p.data >= today ? days(today, p.data) : null;
+  return `<div class="prova${p.destaque ? " dest" : ""}">${dt}<div>
+    <h3>${esc(p.nome)}</h3>
+    <div class="loc">${esc(p.cidade)}${p.dataTexto ? " · " + esc(p.dataTexto) : ""}${falta != null ? ` · faltam ${falta} dias` : ""}</div>
+    <div class="meta"><span class="pill ${cls}">${txt}</span><span class="pill">${esc(p.distancias)}</span></div>
+    ${p.inscricoes && p.inscricoes.texto ? `<div class="obs">${esc(p.inscricoes.texto)}</div>` : ""}
+    <div class="lk">${p.link ? `<a href="${p.link}" target="_blank" rel="noopener">Site da prova ↗</a>` : ""}${p.fonte ? `<a class="f" href="${p.fonte}" target="_blank" rel="noopener">Fonte</a>` : ""}</div>
+  </div></div>`;
+}
+function render() {
+  const so = document.getElementById("soAbertas").checked;
+  const key = (p) => p.data || ((p.mes || "2027-12") + "-28");
+  let list = C.provas.filter((p) => (reg === "todas" || p.regiao === reg) && (!so || insc(p)[0] === "ok"));
+  const dest = list.filter((p) => p.destaque && !p.data);
+  list = list.filter((p) => !dest.includes(p)).sort((a, b) => (key(a) < key(b) ? -1 : 1));
+  const prox = list.find((p) => p.data && p.data >= today);
+  document.getElementById("proxima").innerHTML = prox ? `<div class="next"><div class="cd"><b>${days(today, prox.data)}</b><span>dias</span></div>
+    <div><div class="lb">Próxima prova</div><div class="nm">${esc(prox.nome)}</div><div class="sm">${fmt.date(prox.data)} · ${esc(prox.cidade)} · ${esc(prox.distancias)}</div></div>
+    ${prox.link ? `<a class="btn" href="${prox.link}" target="_blank" rel="noopener">Inscrição ↗</a>` : ""}</div>` : "";
+  let html = dest.map(card).join(""), last = "";
+  for (const p of list) {
+    const m = key(p).slice(0, 7);
+    if (m !== last) { html += `<div class="mes">${MESES[+m.slice(5, 7) - 1]} de ${m.slice(0, 4)}</div>`; last = m; }
+    html += card(p);
+  }
+  document.getElementById("lista").innerHTML = html || '<p class="vazio">Nenhuma prova com esse filtro.</p>';
+}
+
+SH.nav("calendario.html");
+fetch("calendario.json?v=" + Date.now()).then((r) => r.json()).then((c) => {
+  C = c;
+  document.getElementById("status").textContent = `${c.provas.length} provas · atualizado em ${fmt.date(c.atualizado)}`;
+  document.getElementById("aviso").textContent = c.aviso;
+  const f = document.getElementById("filtros");
+  f.innerHTML = REG.map(([k, t]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${k === reg}">${t}</button>`).join("");
+  f.querySelectorAll(".chip").forEach((b) => (b.onclick = () => { reg = b.dataset.k; f.querySelectorAll(".chip").forEach((x) => x.setAttribute("aria-pressed", x === b)); render(); }));
+  document.getElementById("soAbertas").onchange = render;
+  render();
+}).catch(() => { document.getElementById("status").textContent = "Não foi possível carregar o calendário agora."; });
+</script>
+</body>
+</html>
