@@ -38,7 +38,7 @@
   .pill.fim{background:#ECECF0;color:#6E6E73}
   .pill.dis{background:#fff;color:var(--txt)}
   .prova .obs{font-size:13px;color:var(--dim)}
-  .prova .lk{display:flex;gap:14px;margin-top:8px;font-size:14px}
+  .prova .lk{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:8px;font-size:14px}
   .prova .lk a{color:var(--acc);text-decoration:none;font-weight:600}
   .prova .lk a.f{color:var(--dim);font-weight:500}
   .preco{max-width:440px;background:#fff;border-radius:12px;padding:8px 12px;margin:6px 0 4px;font-size:14px}
@@ -46,6 +46,7 @@
   .preco .it{display:flex;justify-content:space-between;gap:10px;padding:2px 0}
   .preco .it b{font-weight:600;white-space:nowrap}
   .preco .po{font-size:12px;color:var(--dim);margin-top:4px}
+  .buy{display:inline-block;background:var(--acc);color:#fff!important;border-radius:980px;padding:7px 14px;font-weight:600}
   .vazio{color:var(--dim);padding:20px 0}
   @media (max-width:760px){.next{grid-template-columns:auto 1fr;gap:14px;padding:16px}.next .nm{font-size:20px}.next .btn{grid-column:1/-1;text-align:center}.next .cd{padding:8px 12px}.next .cd b{font-size:28px}}
 </style>
@@ -102,7 +103,8 @@ function card(p) {
     <div class="meta"><span class="pill ${cls}">${txt}</span><span class="pill">${esc(p.distancias)}</span></div>
     ${p.inscricoes && p.inscricoes.texto ? `<div class="obs">${esc(p.inscricoes.texto)}</div>` : ""}
     ${preco(p)}
-    <div class="lk">${p.link ? `<a href="${p.link}" target="_blank" rel="noopener">Site da prova ↗</a>` : ""}${p.fonte ? `<a class="f" href="${p.fonte}" target="_blank" rel="noopener">Fonte</a>` : ""}</div>
+    ${p.inscricaoDica && cls === "ok" ? `<div class="obs">${esc(p.inscricaoDica)}</div>` : ""}
+    <div class="lk">${p.inscricao && cls === "ok" ? `<a class="buy" href="${p.inscricao}" target="_blank" rel="noopener">Fazer inscrição ↗</a>` : ""}${p.link ? `<a href="${p.link}" target="_blank" rel="noopener">Site da prova ↗</a>` : ""}${p.fonte ? `<a class="f" href="${p.fonte}" target="_blank" rel="noopener">Fonte</a>` : ""}</div>
   </div></div>`;
 }
 function render() {
@@ -114,7 +116,7 @@ function render() {
   const prox = list.find((p) => p.data && p.data >= today);
   document.getElementById("proxima").innerHTML = prox ? `<div class="next"><div class="cd"><b>${days(today, prox.data)}</b><span>dias</span></div>
     <div><div class="lb">Próxima prova</div><div class="nm">${esc(prox.nome)}</div><div class="sm">${fmt.date(prox.data)} · ${esc(prox.cidade)} · ${esc(prox.distancias)}</div></div>
-    ${prox.link ? `<a class="btn" href="${prox.link}" target="_blank" rel="noopener">Inscrição ↗</a>` : ""}</div>` : "";
+    ${prox.inscricao || prox.link ? `<a class="btn" href="${prox.inscricao || prox.link}" target="_blank" rel="noopener">Inscrição ↗</a>` : ""}</div>` : "";
   let html = dest.map(card).join(""), last = "";
   for (const p of list) {
     const m = key(p).slice(0, 7);

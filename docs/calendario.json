@@ -33,7 +33,8 @@
     "obs": "+ taxa · 60+ paga metade no Kit Slim",
     "fonte": "https://www.glpromo.com.br/eventos-esportivos/batel-run/156"
    },
-   "link": "https://www.glpromo.com.br/eventos-esportivos/batel-run/156"
+   "link": "https://www.glpromo.com.br/eventos-esportivos/batel-run/156",
+   "inscricao": "https://www.glpromo.com.br/eventos-esportivos/batel-run/156"
   },
   {
    "nome": "Corridas Sanepar · Guaratuba",
@@ -52,7 +53,8 @@
     "itens": [],
     "obs": "Em 2026 o 1º lote custou R$ 49,90 com kit completo. Valor atual no site.",
     "fonte": "https://haid.app/en/events/corridas-sanepar-2026-etapa-guaratuba-140503"
-   }
+   },
+   "inscricao": "https://www.corridassanepar.com.br/"
   },
   {
    "nome": "Corridas Sanepar · Matinhos",
@@ -71,7 +73,8 @@
     "itens": [],
     "obs": "Em 2026 o 1º lote custou R$ 49,90 com kit completo. Valor atual no site.",
     "fonte": "https://haid.app/en/events/corridas-sanepar-2026-etapa-guaratuba-140503"
-   }
+   },
+   "inscricao": "https://www.corridassanepar.com.br/"
   },
   {
    "nome": "Meia de Curita",
@@ -120,7 +123,9 @@
     ],
     "obs": "Valores do promocional ao 3º lote · inscrições até 09/03/2027 · 10% de desconto para quem correu em 2026",
     "fonte": "https://ncnews.com.br/?p=88295"
-   }
+   },
+   "inscricao": "https://www.ticketsports.com.br/",
+   "inscricaoDica": "Na Ticket Sports, busque “Maratona Internacional do Paraná”"
   },
   {
    "nome": "Circuito Curitiba de Corridas de Rua",
@@ -179,7 +184,8 @@
     ],
     "obs": "Grupos com mais de 10 inscritos: 10% de desconto no lote vigente",
     "fonte": "https://prensamercosur.org/2026/12/23/lote-promocional-da-meia-das-cataratas-esgota-em-15-minutos-e-inscricao-do-21-km-vai-a-r-359/"
-   }
+   },
+   "inscricao": "https://meiamaratona.cataratasdoiguacu.com.br/"
   },
   {
    "nome": "Meia Maratona Internacional de Curitiba",
@@ -200,7 +206,8 @@
     "itens": [],
     "obs": "Confira no site oficial",
     "fonte": null
-   }
+   },
+   "inscricao": "https://www.meiadecuritiba.com.br/"
   },
   {
    "nome": "Maratona Internacional de Floripa",
@@ -241,7 +248,8 @@
     ],
     "obs": "Lote 4 a partir de 13/01: 42 km R$ 265, 21 km R$ 245, 5 km R$ 150",
     "fonte": "https://www.ticketsports.com.br/e/maratona-internacional-de-floripa-fibra-2027-88278"
-   }
+   },
+   "inscricao": "https://www.ticketsports.com.br/e/maratona-internacional-de-floripa-fibra-2027-88278"
   },
   {
    "nome": "Maratona Internacional de Foz do Iguaçu",
