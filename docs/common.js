@@ -37,7 +37,7 @@ const SH = (() => {
     if (!window.DATA_URL && !workerOk()) { const d = await (await fetch("demo.json")).json(); d.demo = true; return d; }
     const [file, api] = await Promise.all([
       window.DATA_URL ? fetch(window.DATA_URL + "?v=" + Date.now()).then((r) => r.json()).catch(() => null) : null,
-      workerOk() ? fetch(window.WORKER_URL + "/api/data").then((r) => (r.ok ? r.json() : null)).catch(() => null) : null,
+      workerOk() ? fetch(window.WORKER_URL + "/api/data?t=" + Date.now()).then((r) => (r.ok ? r.json() : null)).catch(() => null) : null,
     ]);
     const d = file || api || { startYear: new Date().getFullYear(), athletes: [] };
     d.demo = false;

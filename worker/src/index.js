@@ -28,6 +28,7 @@ export default {
         case "/desconectar": return connect(url, env, "leave");
         case "/callback": return await callback(url, env, ctx);
         case "/api/data": return await apiData(env);
+        case "/atualizar": return await refreshOne(url, env);
         case "/admin/sync":
           if (url.searchParams.get("key") !== env.ADMIN_KEY) return new Response("Não autorizado", { status: 401 });
           return new Response(JSON.stringify(await syncAll(env, true)), { headers: { "Content-Type": "application/json" } });
@@ -220,6 +221,19 @@ async function syncAll(env, force) {
 
 // ---------- API pública (só de quem se conectou) ----------
 
+// Atualização sob demanda de um atleta conectado (botão "Atualizar agora"), no máximo a cada 5 minutos
+async function refreshOne(url, env) {
+  const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: {
+    "Content-Type": "application/json; charset=utf-8", "Access-Control-Allow-Origin": new URL(env.PAGES_URL).origin, "Cache-Control": "no-store" } });
+  const id = (url.searchParams.get("id") || "").replace(/\D/g, "");
+  if (!id || !(await env.DB.get("tok:" + id))) return json({ ok: false, erro: "atleta não conectado" }, 404);
+  const log = await env.DB.get("log:" + id, "json");
+  if (log && Date.now() - (log.listedAt || 0) < 5 * 60e3) return json({ ok: true, recente: true, listedAt: log.listedAt });
+  try { await syncList(env, id); } catch (e) { return json({ ok: false, erro: e.message }, e instanceof RateLimited ? 429 : 500); }
+  await env.DB.put("meta:lastSync", new Date().toISOString());
+  return json({ ok: true, listedAt: Date.now() });
+}
+
 async function apiData(env) {
   const { keys } = await env.DB.list({ prefix: "log:" });
   const athletes = [];
@@ -236,7 +250,7 @@ async function apiData(env) {
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Access-Control-Allow-Origin": new URL(env.PAGES_URL).origin,
-      "Cache-Control": "public, max-age=600",
+      "Cache-Control": "public, max-age=60",
     },
   });
 }

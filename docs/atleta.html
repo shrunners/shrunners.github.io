@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atleta — SH Runners</title>
-<link rel="stylesheet" href="style.css?v=18">
-<script src="config.js?v=18"></script>
-<script src="common.js?v=18"></script>
-<script src="stats.js?v=18"></script>
+<link rel="stylesheet" href="style.css?v=19">
+<script src="config.js?v=19"></script>
+<script src="common.js?v=19"></script>
+<script src="stats.js?v=19"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
 <body>
@@ -27,6 +27,7 @@
     <div class="chips" id="chips"></div>
   </div>
   <div id="conteudo">
+  <div class="apibox" id="apiBox" hidden><span>⚡ Conectado pelo Strava · atualiza sozinho a cada hora</span><button type="button" class="btn ghost" id="btnAtualizar">Atualizar agora</button></div>
   <div class="resumo" id="resumo"></div>
   <div class="cards" id="cards"></div>
 
@@ -119,12 +120,30 @@ const sign = (v, d = 1) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toLo
 const signPace = (s) => (s > 0 ? '+' : s < 0 ? '−' : '') + fmt.pace(Math.abs(s)).replace(/^0:/, '0:');
 const pct = (a, b) => { if (!a) return '—'; const v = ((b - a) / a) * 100; return Math.abs(v) < 0.5 ? '0%' : sign(v, 0) + '%'; };
 
+// Botão "Atualizar agora" para quem está conectado pela API
+function apiBox() {
+  const a = D.athletes.find((x) => x.n === NAME), box = document.getElementById('apiBox'), b = document.getElementById('btnAtualizar');
+  box.hidden = !(a && a.api && a.id);
+  if (box.hidden) return;
+  b.disabled = false; b.textContent = 'Atualizar agora';
+  b.onclick = async () => {
+    b.disabled = true; b.textContent = 'Buscando no Strava…';
+    try {
+      const r = await fetch(window.WORKER_URL + '/atualizar?id=' + encodeURIComponent(a.id)).then((x) => x.json());
+      if (!r.ok) throw new Error(r.erro || 'falhou');
+      b.textContent = r.recente ? 'Já estava atualizado' : 'Atualizado!';
+      D = await SH.load(); render();
+    } catch (e) { b.textContent = 'Não deu agora, tente em alguns minutos'; }
+  };
+}
+
 function render() {
   kill();
   const today = SH.todayStr();
   const { A, weeks } = SH.stats(D, P);
   const me = A.find((a) => a.name === NAME);
   document.getElementById('titulo').textContent = NAME;
+  apiBox();
   const resumo = document.getElementById('resumo');
   if (!me) {
     resumo.innerHTML = '<p class="muted">Nenhuma corrida neste período.</p>';
