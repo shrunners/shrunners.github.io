@@ -148,3 +148,5 @@ select:focus{outline:2px solid var(--acc);outline-offset:1px}
 .apibox{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#FFF1E8;border-radius:14px;padding:10px 10px 10px 16px;margin:0 0 14px;font-size:14px;color:var(--mut)}
 .apibox .btn{padding:8px 14px;font-size:14px;background:#fff}
 @media (max-width:760px){.apibox{flex-direction:column;align-items:stretch;text-align:center}}
+.bar .dl{display:inline-flex;align-items:center;gap:6px;align-self:center}
+@media (max-width:760px){.bar .dl{justify-content:center;width:100%;min-height:44px}}

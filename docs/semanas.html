@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Km por semana — SH Runners</title>
-<link rel="stylesheet" href="style.css?v=19">
-<script src="config.js?v=19"></script>
-<script src="common.js?v=19"></script>
+<link rel="stylesheet" href="style.css?v=20">
+<script src="config.js?v=20"></script>
+<script src="common.js?v=20"></script>
+<script src="export.js?v=20"></script>
 </head>
 <body>
 <div class="wrap" style="max-width:1400px">
@@ -16,7 +17,7 @@
   <nav id="nav"></nav>
   <div class="bar">
     <label>Período <select id="periodo"></select></label>
-    <button class="btn ghost" id="csv" type="button">Baixar CSV</button>
+    <button class="btn ghost dl" id="xlsx" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> Baixar planilha</button>
   </div>
   <p class="sub">Semanas de segunda a domingo. Em laranja, o 1º lugar de cada semana fechada. Passe o mouse no título para ver as datas.</p>
   <div class="tbl"><table class="grid" id="tabela"><thead></thead><tbody></tbody></table></div>
@@ -37,15 +38,7 @@ function render(p) {
     `<tr><td colspan="2" class="muted">Nenhuma corrida neste período.</td></tr>`;
 }
 
-document.getElementById('csv').onclick = () => {
-  const { A, weeks, p } = current;
-  const rows = [['Atleta', 'Total', ...weeks.map((w) => w.label + ' (' + w.title + ')')], ...A.map((a) => [a.name, a.km, ...a.wk])];
-  const csv = rows.map((r) => r.map((c) => typeof c === 'number' ? String(c).replace('.', ',') : '"' + String(c).replace(/"/g, '""') + '"').join(';')).join('\n');
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob(['﻿' + csv], { type: 'text/csv' }));
-  a.download = 'sh-runners-km-por-semana-' + p.key + '.csv';
-  a.click();
-};
+document.getElementById('xlsx').onclick = () => SHX.club(D, current.p).catch(() => alert('Não foi possível gerar a planilha agora.'));
 
 SH.nav('semanas.html');
 SH.load().then((d) => {

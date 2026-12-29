@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Atleta — SH Runners</title>
-<link rel="stylesheet" href="style.css?v=19">
-<script src="config.js?v=19"></script>
-<script src="common.js?v=19"></script>
-<script src="stats.js?v=19"></script>
+<link rel="stylesheet" href="style.css?v=20">
+<script src="config.js?v=20"></script>
+<script src="common.js?v=20"></script>
+<script src="export.js?v=20"></script>
+<script src="stats.js?v=20"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
 <body>
@@ -19,6 +20,7 @@
   <div class="bar">
     <label>Corredor <select id="atleta"></select></label>
     <label>Período <select id="periodo"></select></label>
+    <button class="btn ghost dl" id="xlsx" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> Baixar meus dados</button>
   </div>
 
   <div id="escolha" hidden>
@@ -515,6 +517,7 @@ SH.load().then((d) => {
   } else sel.value = NAME;
   sel.onchange = () => pick(sel.value);
   P = SH.periodSelect(document.getElementById('periodo'), d, (p) => { P = p; if (NAME) render(); });
+  document.getElementById('xlsx').onclick = () => NAME && SHX.athlete(D, P, NAME).catch(() => alert('Não foi possível gerar a planilha agora.'));
   if (NAME) render();
 }).catch((e) => { document.getElementById('status').textContent = 'Não foi possível carregar os dados agora.'; console.error(e); });
 </script>

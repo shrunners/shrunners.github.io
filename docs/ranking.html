@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SH Runners — Ranking</title>
-<link rel="stylesheet" href="style.css?v=19">
-<script src="config.js?v=19"></script>
-<script src="common.js?v=19"></script>
+<link rel="stylesheet" href="style.css?v=20">
+<script src="config.js?v=20"></script>
+<script src="common.js?v=20"></script>
+<script src="export.js?v=20"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
 <body>
@@ -20,7 +21,7 @@
     <a class="btn" href="conectar.html">Participar com meu Strava</a>
   </div>
   <nav id="nav"></nav>
-  <div class="bar"><label>Período <select id="periodo"></select></label></div>
+  <div class="bar"><label>Período <select id="periodo"></select></label><button class="btn ghost dl" id="xlsx" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg> Baixar planilha</button></div>
 
   <h2>Destaques</h2>
   <div class="cards" id="destaques"></div>
@@ -123,6 +124,7 @@ SH.load().then((d) => {
   document.getElementById('status').textContent = SH.status(d);
   let p = SH.periodSelect(document.getElementById('periodo'), d, (np) => { p = np; render(p); });
   document.getElementById('filtro').onchange = () => drawChart(p);
+  document.getElementById('xlsx').onclick = () => SHX.club(D, p).catch(() => alert('Não foi possível gerar a planilha agora.'));
   render(p);
 }).catch((e) => { document.getElementById('status').textContent = 'Não foi possível carregar os dados agora.'; console.error(e); });
 </script>
