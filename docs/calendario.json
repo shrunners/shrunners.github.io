@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-29",
+ "atualizado": "2026-12-30",
  "aviso": "Datas, preços e lotes pesquisados em notícias e sites oficiais em 29/12/2026; valores mudam conforme o lote, sem taxa. Sempre confira no site da prova antes de se inscrever.",
  "provas": [
   {
@@ -77,19 +77,34 @@
    "inscricao": "https://www.corridassanepar.com.br/"
   },
   {
-   "nome": "Meia de Curita",
+   "nome": "Santander Meia de Curita",
    "cidade": "Curitiba",
    "regiao": "curitiba",
-   "data": null,
-   "dataTexto": "Março (a confirmar)",
+   "data": "2027-03-07",
+   "dataTexto": "Praça N. Sra. de Salete, Centro Cívico",
    "mes": "2027-03",
    "distancias": "5 km, 10 km e 21 km",
    "inscricoes": {
-    "status": "a_divulgar",
-    "texto": "Em 2026 a prova foi em 8/3"
+    "status": "abertas",
+    "abertura": "2026-11-11",
+    "ate": "2027-03-01",
+    "texto": "Abertas desde 11/11/2026 · até 01/03 no cartão (boleto até 24/02) · 10 mil vagas"
    },
-   "link": "https://globalvita.com.br/meiadecurita",
-   "fonte": "https://www.bemparana.com.br/bem-estar/corrida-de-rua-vai-reunir-10-mil-pessoas-em-curitiba-no-dia-da-mulher/"
+   "link": "https://meiadecurita.com.br/",
+   "fonte": "https://bandnewsfmcuritiba.com/meia-de-curita-deve-reunir-10-mil-participantes-na-edicao-de-2027/",
+   "inscricao": "https://meiadecurita.com.br/",
+   "ticketsports": "https://www.ticketsports.com.br/e/MEIA+DE+CURITA+2027-88904",
+   "preco": {
+    "lote": "Lote atual não confirmado",
+    "itens": [
+     [
+      "5 km, 10 km ou 21 km",
+      "a partir de R$ 145"
+     ]
+    ],
+    "obs": "Idade mínima: 14 anos no 5 km, 18 anos no 10 e 21 km",
+    "fonte": "https://bandnewsfmcuritiba.com/meia-de-curita-deve-reunir-10-mil-participantes-na-edicao-de-2027/"
+   }
   },
   {
    "nome": "Maratona Internacional do Paraná",
