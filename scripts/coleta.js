@@ -3,7 +3,7 @@
 //    window.__M = [[id, nome], ...]   ("Meu perfil" = André Munhos)
 // 2) Rodar o bloco abaixo; ao terminar, window.__C tem o JSON para scripts/merge.py.
 (async () => {
-  const RUN = new Set(["Run", "TrailRun", "VirtualRun"]);
+  const RUN = new Set(["Run", "TrailRun", "VirtualRun", "Walk", "Hike"]);
   const strip = s => String(s || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
   const km = s => { s = strip(s); const n = parseFloat(s.replace(/\./g, "").replace(",", ".")); return /\bm\b/.test(s) && !/km/.test(s) ? n / 1000 : n; };
   const sec = s => { s = strip(s); if (/^\d+:\d+(:\d+)?$/.test(s)) { const p = s.split(":").map(Number); return p.length == 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1]; }

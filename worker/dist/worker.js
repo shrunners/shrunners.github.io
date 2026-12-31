@@ -1,5 +1,5 @@
-// worker/src/aggregate.js
-var RUN_TYPES = /* @__PURE__ */ new Set(["Run", "TrailRun", "VirtualRun"]);
+// src/aggregate.js
+var RUN_TYPES = /* @__PURE__ */ new Set(["Run", "TrailRun", "VirtualRun", "Walk", "Hike"]);
 var EFFORTS = { "5k": 3, "10k": 4, "Half-Marathon": 5, "Marathon": 6 };
 var MIN_EFFORT = { 3: 12 * 60 + 30, 4: 26 * 60, 5: 57 * 60, 6: 2 * 3600 };
 function toRecord(a, old) {
@@ -36,7 +36,7 @@ function applyEfforts(rec, detail) {
   return rec;
 }
 
-// worker/src/index.js
+// src/index.js
 var STRAVA = "https://www.strava.com";
 var LIST_EVERY_H = 1;
 var DETAIL_PER_RUN = 40;

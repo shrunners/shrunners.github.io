@@ -1,7 +1,7 @@
 // Conversão das atividades do Strava para o formato compacto guardado no painel.
 // Fica separado para poder ser testado sem Strava.
 
-export const RUN_TYPES = new Set(["Run", "TrailRun", "VirtualRun"]);
+export const RUN_TYPES = new Set(["Run", "TrailRun", "VirtualRun", "Walk", "Hike"]);
 
 // Marcas guardadas: nome do best effort no Strava -> índice no registro
 export const EFFORTS = { "5k": 3, "10k": 4, "Half-Marathon": 5, "Marathon": 6 };
